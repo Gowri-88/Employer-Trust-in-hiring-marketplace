@@ -1,12 +1,11 @@
 # Employer Trust in Blue-Collar Hiring Marketplaces
 ### A product case study on improving lead quality and plan renewals
-*Written for PM / APM referral conversations — August 2026*
 
 ---
 
 ## Executive Summary
 
-WorkIndia follows a common hiring marketplace model: candidates use the platform for free, while employers pay to unlock candidate profiles and contact potential hires.
+Blue collar hiring platforms like WorkIndia,Apna follow a common hiring marketplace model: candidates use the platform for free, while employers pay to unlock candidate profiles and contact potential hires.
 
 For employers, the value of the platform isn't the number of registered candidates — it's how many of those candidates are actually available and willing to respond today.
 
@@ -42,7 +41,6 @@ This is grounded in recurring review themes like:
 
 > "Searching for cooks, but they kept recommending delivery boys and drivers."
 
-> "Apna has provided far better candidates and a much more transparent hiring experience."
 
 These aren't one-off complaints; they point to a structural trust problem in the paid employer experience.
 
@@ -63,7 +61,7 @@ These aren't one-off complaints; they point to a structural trust problem in the
 
 ---
 
-## 4. Signals Behind the Problem
+## 4. Signals Behind the Problem (from playstore reviews)
 
 **Unreachable / stale candidates**
 - "When called nobody is taking the calls."
@@ -236,7 +234,7 @@ Rather than increasing the size of the candidate database, this approach improve
 4. **Transparent credit logic (7.4)** — Roll out after reachability scoring is live, so refunds are meaningful.
 
 **Main trade-off**
-Filtering out low-reachability or stale profiles will shrink the visible candidate count in the short term. To employers, this could initially feel like "fewer candidates" instead of "better candidates." This needs careful in-product framing — emphasize quality and success rate, not just raw numbers.
+Filtering out low-reachability or stale profiles will shrink the visible candidate count in the short term. To employers, this could initially feel like "fewer candidates" instead of "better candidates." This needs careful in-product framing and emphasize quality and success rate, not just raw numbers.
 
 ---
 
@@ -268,20 +266,16 @@ Test different ways of explaining reachability and credit logic to employers. En
 
 ## 12. Why This Matters to the Business
 
-This is a direct revenue lever, not just a UX polish item:
-
 - Employers whose leads are mostly good are far more likely to renew.
 - Employers whose leads are mostly poor or "fake" churn quickly and leave negative reviews, hurting new customer acquisition.
 - Because the problem concentrates in a few role categories rather than across the entire platform, the fix can be scoped and shippable — not a platform-wide overhaul.
-
-For a product analyst or APM, this is exactly the kind of problem worth digging into: clear user pain, clear business impact, and room to iterate with data and experiments.
 
 ---
 
 ## Limitations
 
-This analysis is based entirely on publicly available reviews and marketplace behavior. I did not have access to internal WorkIndia data, so all metrics and proposed solutions are hypotheses that would require validation through user research and product analytics.
+This analysis is based entirely on publicly available reviews and marketplace behavior. I did not have access to internal WorkIndia or Apna data, so all metrics and proposed solutions are hypotheses that would require validation through user research and product analytics.
 
 ---
 
-*Prepared as a self-directed case study for referral conversations with Product / APM hiring managers in blue-collar hiring marketplaces. WorkIndia is used as the primary worked example; patterns from public reviews and general marketplace dynamics inform the analysis. Open to feedback and correction from anyone closer to the actual data.*
+*Prepared as a self-directed case study. WorkIndia is used as the primary worked example. Open to feedback and correction from anyone closer to the actual data.*
