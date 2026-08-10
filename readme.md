@@ -1,281 +1,201 @@
 # Employer Trust in Blue-Collar Hiring Marketplaces
-### A product case study on improving lead quality and plan renewals
+
+### WorkIndia Product Case Study
+
+**Skills:** Root-Cause Analysis · Product Strategy · Marketplace Dynamics · Metrics · Experiment Design
+
+**TL;DR:** Public employer reviews surfaced recurring complaints around unreachable candidates, irrelevant matches, and unclear credit policies. I investigated the employer-side experience and proposed a candidate reachability system to improve unlock quality, employer trust, and ultimately plan renewals.
 
 ---
 
-## Executive Summary
+## Problem
 
-Blue collar hiring platforms like WorkIndia,Apna follow a common hiring marketplace model: candidates use the platform for free, while employers pay to unlock candidate profiles and contact potential hires.
+Blue-collar hiring platforms rely on employers paying to unlock candidate profiles and contact potential hires.
 
-For employers, the value of the platform isn't the number of registered candidates — it's how many of those candidates are actually available and willing to respond today.
+Public employer reviews showed recurring complaints around:
 
-After reviewing public employer feedback, I found a recurring pattern: employers frequently pay to unlock candidates who are unreachable, inactive, or poorly matched to the role they want to fill. This creates a poor hiring experience, reduces trust in the platform, and discourages subscription renewals.
+- Candidates not responding after being unlocked
+- Irrelevant candidates appearing in searches
+- Unclear credit, cap, and unlock policies
 
-This case study proposes three connected changes — anchored by a **Reachability Score** for candidate profiles — that prioritize reachable, relevant candidates before employers spend credits, helping improve hiring outcomes and long-term revenue.
+WorkIndia already provides signals such as **Match %, activity information, filters, and candidate responses**. The product gap I focused on was whether these signals sufficiently help employers answer one critical question:
 
----
+> **"Is this candidate worth spending an unlock on right now?"**
 
-## 1. Context
-
-Platforms like WorkIndia and Apna help small businesses hire blue- and grey-collar workers (delivery, retail, cooks, drivers, warehouse, etc.). Candidates use the app for free; employers pay for plans or credits to unlock candidate profiles.
-
-Blue-collar job seeking is very transactional: workers install the app, find a job, and often stop opening it. That's normal behavior for this segment — not a retention problem. The real business lever is on the employer side: if paying employers don't get reachable, relevant candidates, they stop renewing and go back to informal hiring.
-
-My analysis is based on patterns I saw in public employer reviews for WorkIndia's recruiter app and similar platforms, plus basic marketplace logic. I did not have access to any internal data.
+A high Match % indicates role relevance, but does not necessarily indicate current availability or likelihood of response.
 
 ---
 
-## 2. Problem Statement
+## Research & Root Cause
 
-Paying employers on WorkIndia frequently report that unlocked candidate profiles are unreachable, irrelevant to the role they're hiring for, or feel "fake"/dummy. Combined with unclear plan/cap logic, this erodes trust in the platform and directly hurts plan renewals and revenue.
+With no access to internal data, I analyzed recurring themes across public employer reviews and the existing recruiter experience.
 
-The platform currently measures how many candidates *exist*. Employers care about how many candidates are actually *hiring-ready*.
-
-This is grounded in recurring review themes like:
-
-> "When called, nobody is taking the calls."
-
-> "There is no point in paying for bad service."
-
-> "Promised 200 unlocks, but only 20, and then caps/blocks."
-
-> "Searching for cooks, but they kept recommending delivery boys and drivers."
-
-
-These aren't one-off complaints; they point to a structural trust problem in the paid employer experience.
-
----
-
-## 3. Users
-
-**Primary user — SMB employer / recruiter**
-- Small business owner or in-house recruiter (restaurant, warehouse, shop, logistics)
-- Needs 5–30 workers quickly, very time-poor, price-sensitive
-- Pays for unlock credits or subscription plans
-- Main goal: get real, reachable, relevant candidates fast
-
-**Secondary user — Blue/grey-collar job seeker**
-- Delivery rider, cook, driver, retail associate, etc.
-- Uses the app with a specific, near-term need (a job now)
-- Often disengages after finding a job; doesn't maintain profile long-term
-
----
-
-## 4. Signals Behind the Problem (from playstore reviews)
-
-**Unreachable / stale candidates**
-- "When called nobody is taking the calls."
-- "All profiles are fake / dummy candidates."
-- "Contact numbers are either inactive or incorrect."
-
-**Irrelevant / mismatched roles**
-- "Searching for cooks, but they kept recommending delivery boys and drivers."
-- "8 out of 10 profiles are totally different to what your requirement is."
-
-**Unclear plan / cap logic → low trust**
-- "Promised 200 candidate unlocks, after unlocking only 20, and platform started putting a cap and blocked further unlocks."
-- "No point in paying for bad service."
-
-**Competitive comparison**
-- "Apna has provided far better candidates and a much more transparent hiring experience."
-
-These themes appear across multiple sources, not just one review — treated here as directional signals of a category-level problem, not a single-platform bug.
-
----
-
-## 5. Root Cause Analysis
-
-The common pattern isn't simply "bad candidates." It's that employers have very little visibility into whether a candidate is still available *before* spending credits.
-
-| Problem | Likely Root Cause | Business Impact |
+| Problem | Root Cause Hypothesis | Business Impact |
 |---|---|---|
-| Candidates don't respond | Inactive profiles remain searchable | Wasted unlocks |
-| Wrong candidates appear | Weak role relevance in recommendations | Poor hiring outcomes |
-| Employers feel cheated | Low transparency around credits and unlocks | Lower renewal rates |
-| More complaints | Employers pay before understanding candidate quality | Reduced trust |
+| Candidate doesn't respond | Existing activity signals may not adequately predict reachability | Wasted unlocks |
+| Wrong candidates appear | Weak role taxonomy / ranking | Poor hiring outcomes |
+| Employer distrust | Unclear credit and unlock rules | Lower perceived value |
+
+The core issue is the gap between **candidate relevance** and **candidate reachability**.
 
 ---
 
-## 6. Goals & Success Metrics
+## Product Solution
 
-The goal is not "more candidates" — it's more paid unlocks that convert into real hiring outcomes.
+### 1. Candidate Reachability System
 
-| Metric | Definition | Direction |
-|---|---|---|
-| Contact success rate | % of unlocked candidates who answer or respond within 48 hours | ↑ |
-| Role-match precision | % of top search results matching the employer's searched role | ↑ |
-| Credit-to-hire ratio | Unlocks spent per successful hire | ↓ |
-| Plan renewal rate | % of employers renewing or upgrading after first plan cycle | ↑ |
-| Employer complaint rate | Support tickets / low ratings citing fake, stale, irrelevant profiles | ↓ |
+Combine candidate signals such as:
 
-**North Star Metric:** Contact Success Rate — the % of unlocked candidates who respond within 48 hours. Improving this should naturally lift hiring outcomes and renewal.
+- Recent activity
+- Recent applications
+- Historical response behaviour
+- Contact validity
+- Job-seeking intent
 
-*In a real company, I'd validate which of these are actually tracked and how they correlate with revenue.*
+Use the resulting reachability signal to prioritize candidates more likely to respond.
 
----
-
-## 7. Proposed Solution
-
-Three connected changes, each implementable on any blue-collar hiring platform.
-
-### 7.1 Reachability Score for Candidate Profiles (Priority 1)
-
-**Problem it targets**
-Employers pay to unlock profiles that then don't answer calls or messages — "when called nobody is taking the calls," "full of dummy candidates."
-
-**Solution**
-Score each active profile using:
-- Recent app activity (last active date, recent applications)
-- Past response rate to employer calls/messages
-- Interview outcome history (no-shows vs. show-ups)
-
-Instead of showing employers only a raw Match %, surface a clear, human-readable signal on the same card:
+**Example:**
 
 ```
-Before:                     After:
+Ramesh
+Cook
 
-  94% Match                   94% Match
-                               🟢 Hiring Ready
-                               • Active today
-                               • Recently applied
-                               • High response history
+94% Match
+
+🟢 High Reachability
+
+• Active recently
+• Recently applied
+• High response history
+
+[Unlock]
 ```
 
-Rules:
-- Only profiles above a threshold (High/Medium) appear in paid, unlocked search results by default.
-- Low-reachability profiles are hidden from paid results or clearly marked "Low — may not respond."
-- Optionally, auto-refund credits for candidates marked unreachable after a defined number of failed contact attempts.
+The Match % remains the role-relevance signal; Reachability addresses the likelihood of a useful contact.
 
-**Why it fits blue-collar behavior**
-Doesn't require candidates to constantly maintain their profile. It uses behavior they already exhibit (or don't) — workers still looking get surfaced; disengaged ones drop out of paid results.
+### 2. Role Match Tightening
 
-**Metrics it moves:** Contact success rate ↑ · Employer complaint rate ↓ · Credit-to-hire ratio ↓
+Improve candidate relevance through:
 
----
+- Stronger role taxonomy
+- Exact-role prioritization
+- Validated adjacent-role recommendations
+- Detection of obvious job-category mismatches
 
-### 7.2 Auto-Expiry With One-Tap Re-Activation (Priority 2)
-
-**Problem it targets**
-Stale profiles stay visible and unlockable long after a candidate has gone inactive — feeds the "fake/dummy" feeling.
-
-**Solution**
-- After a defined inactivity window (e.g., 21–30 days with no activity), a profile drops out of paid search visibility.
-- The candidate can re-activate with a single missed-call verification or one-tap confirmation — no forms, no re-onboarding.
-
-**Why it fits blue-collar behavior**
-Low friction, matches low time and variable literacy. Re-engages only workers who are still actually looking, without demanding ongoing app usage from everyone else.
-
-**Metrics it moves:** Contact success rate ↑ · Credit-to-hire ratio ↓
-
----
-
-### 7.3 Role-Based Match Tightening (Priority 3)
-
-**Problem it targets**
-Employers searching for one role (e.g., cook) get shown unrelated roles (e.g., driver, delivery) — wasted credits and time.
-
-**Solution**
-- Constrain the candidate taxonomy to a limited, validated set of primary roles per candidate (Cook, Driver, Delivery, Retail Associate, Security, etc.)
-- Weight search/recommendation ranking heavily toward exact or adjacent-role matches over generic "hot lead" volume
-- For high-mismatch categories (Back Office, Customer Support, Telecalling), add a lightweight pre-publish check flagging posts where category and description clearly diverge
-
-**Why it fits blue-collar behavior**
-Employers in this segment search with a specific, urgent role need — precision matters more than breadth of suggestions.
-
-**Metrics it moves:** Role-match precision ↑ · Credit-to-hire ratio ↓ · Plan renewal rate ↑ (indirectly)
-
----
-
-### 7.4 Transparent Credit & Unlock Logic (Priority 4)
-
-**Problem it targets**
-Employers feel misled when promised unlock counts get capped mid-plan or credits expire unused with no rollover — drives the "no point in paying for bad service" sentiment.
-
-**Solution**
-- Show unlock/cap/expiry rules explicitly before purchase (e.g., "300 unlocks over 30 days; unused unlocks expire; auto-refund for unreachable candidates")
-- Provide an in-app ledger: credits purchased, credits used, credits auto-refunded due to unreachable candidates
-- If a candidate fails the reachability threshold after genuine contact attempts, auto-refund the credit and notify the employer
-
-**Why it fits blue-collar behavior**
-Directly answers the "paid for nothing" feeling — converts an invisible policy into a visible, trust-building guarantee.
-
-**Metrics it moves:** Plan renewal rate ↑ · Employer complaint rate ↓
-
----
-
-## 8. Expected Business Impact
+**Example:**
 
 ```
-Fresher Candidate Profiles
+Cook → Restaurant Cook / Line Cook / Commis Chef
+```
+
+instead of unrelated roles such as Driver or Delivery.
+
+### 3. Credit Transparency & Refunds
+
+Improve visibility into:
+
+- Unlock limits
+- Credit expiry
+- Usage
+- Refund eligibility
+
+Add an in-app credit ledger and introduce refunds for candidates meeting defined unreachable criteria, with safeguards against refund abuse.
+
+---
+
+## Prioritization
+
+**Priority 1 — Candidate Reachability**
+Establish whether candidate activity and response signals can improve unlock quality.
+
+**Priority 2 — Role Match Tightening**
+Improve relevance after addressing candidate reachability.
+
+**Priority 3 — Credit Transparency & Refunds**
+Strengthen trust and reduce friction around paid access.
+
+---
+
+## Metrics
+
+### Primary Metric
+
+**Contact Success Rate** — % of unlocked candidates who respond within the defined response window.
+
+### Supporting Metrics
+
+- Interview progression rate ↑
+- Role-match precision ↑
+- Credit-to-hire ratio ↓
+- Employer complaint rate ↓
+- Plan renewal rate ↑
+
+### Guardrails
+
+- Candidate availability per search
+- Search-to-unlock conversion
+- Employer abandonment
+- Refund rate / refund abuse
+
+---
+
+## Key Trade-off
+
+**Candidate Quality vs. Marketplace Supply**
+
+Aggressive filtering can improve candidate quality while reducing the visible candidate pool.
+
+The initial approach therefore prioritizes better candidates rather than immediately removing weaker candidates, while monitoring candidate availability as a marketplace guardrail.
+
+---
+
+## Validation
+
+### Employer Research
+
+5–8 SMB employers/recruiters to validate the pain points and understand candidate-unlock behaviour.
+
+### Data Analysis
+
+Analyze the relationship between:
+
+`Activity → Contact Success → Interview → Hire → Renewal`
+
+and test whether Match %, activity, application recency, and response history predict contact success.
+
+### A/B Test
+
+- **Control:** Existing candidate ranking
+- **Treatment:** Reachability-aware ranking
+- **Primary measure:** Contact Success Rate
+- **Guardrails:** Candidate availability, search-to-unlock conversion, complaints, and refund rate.
+
+---
+
+## Expected Business Impact
+
+```
+Better Candidate Reachability
             ↓
 Higher Contact Success
             ↓
-More Interviews Scheduled
+More Interviews
             ↓
-More Successful Hires
+Better Hiring Outcomes
             ↓
-Higher Employer Satisfaction
+Higher Employer Value
             ↓
-Higher Plan Renewals
-            ↓
-Higher Revenue
+Higher Plan Renewal
 ```
 
-Rather than increasing the size of the candidate database, this approach improves the quality of the employer experience.
+The objective is not to increase the number of candidate profiles available.
 
----
-
-## 9. Sequencing & Trade-Offs
-
-**Sequencing**
-1. **Reachability score (7.1)** — Foundation. Role matching and credit transparency both depend on knowing which profiles are genuinely reachable.
-2. **Auto-expiry (7.2)** — Can run in parallel; only touches visibility rules.
-3. **Role-based match tightening (7.3)** — Start with highest-mismatch categories, then expand.
-4. **Transparent credit logic (7.4)** — Roll out after reachability scoring is live, so refunds are meaningful.
-
-**Main trade-off**
-Filtering out low-reachability or stale profiles will shrink the visible candidate count in the short term. To employers, this could initially feel like "fewer candidates" instead of "better candidates." This needs careful in-product framing and emphasize quality and success rate, not just raw numbers.
-
----
-
-## 10. Risks & Open Assumptions
-
-- Assumes a meaningful share of "fake/unreachable" complaints trace to stale or disengaged profiles, not deliberate fraud. Needs validation against actual fraud-detection data.
-- Assumes employers will interpret a lower visible candidate count as a quality signal, not a supply shortfall. Needs A/B testing and employer interviews.
-- Public review sentiment is directional only, not a substitute for internal support-ticket or churn data.
-- Any credit-refund mechanism needs fraud-proofing so employers can't game it by marking reachable candidates as unreachable.
-- WorkIndia already has signals like "Match %" and "Last Active." This proposal doesn't replace these — it combines and reframes them into a clearer, trust-focused experience.
-
----
-
-## 11. How I'd Validate This Next
-
-**Employer interviews**
-Speak with 5–8 SMB owners/recruiters currently using WorkIndia, Apna, or both. Confirm reachability, role mismatch, and unclear plan logic are top pain points.
-
-**Internal data review**
-Look at contact success rate, complaint tags, and renewal rates. Identify which categories have the highest mismatch and lowest contact success.
-
-**Lightweight A/B test**
-Show reachability-filtered results to a subset of employer searches. Measure contact success rate, complaint rate, and renewal behavior against control.
-
-**Iterate on messaging**
-Test different ways of explaining reachability and credit logic to employers. Ensure they perceive the change as "better leads," not "fewer candidates."
-
----
-
-## 12. Why This Matters to the Business
-
-- Employers whose leads are mostly good are far more likely to renew.
-- Employers whose leads are mostly poor or "fake" churn quickly and leave negative reviews, hurting new customer acquisition.
-- Because the problem concentrates in a few role categories rather than across the entire platform, the fix can be scoped and shippable — not a platform-wide overhaul.
+The objective is to increase the probability that an employer's paid unlock leads to a useful hiring interaction.
 
 ---
 
 ## Limitations
 
-This analysis is based entirely on publicly available reviews and marketplace behavior. I did not have access to internal WorkIndia or Apna data, so all metrics and proposed solutions are hypotheses that would require validation through user research and product analytics.
+This is a self-directed case study based on publicly available employer reviews and product observation. No internal WorkIndia data was available.
 
----
-
-*Prepared as a self-directed case study. WorkIndia is used as the primary worked example. Open to feedback and correction from anyone closer to the actual data.*
+Candidate activity, contact success, hiring conversion, complaints, refunds, and renewal relationships therefore remain hypotheses requiring validation with real product data.
